@@ -130,6 +130,25 @@ st.markdown("""
     [data-testid="stButton"] {
         background-color: transparent !important;
     }   
+
+    /* Selectbox control and its dropdown menu → white bg, black text */
+    div[data-baseweb="select"] > div {
+        background-color: white !important;
+        border-color: #ccc !important;
+    }
+    div[data-baseweb="select"] *,
+    div[data-baseweb="popover"] * {
+        color: black !important;
+        fill: black !important;
+    }
+    div[data-baseweb="popover"] ul,
+    div[data-baseweb="popover"] li {
+        background-color: white !important;
+    }
+    div[data-baseweb="popover"] li:hover,
+    div[data-baseweb="popover"] li[aria-selected="true"] {
+        background-color: #e8f5e9 !important;
+    }
 </style>
 """, unsafe_allow_html=True)   
 
