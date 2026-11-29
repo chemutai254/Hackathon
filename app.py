@@ -15,6 +15,14 @@ try:
 except Exception:
     pass   
 
+st.markdown("""
+<style>
+    .stApp {
+        background-color: #1b5e20;
+    }
+</style>
+""", unsafe_allow_html=True)   
+
 st.set_page_config(page_title="Global Health System Capacity & Strain Predictor", layout="wide")
 st.title("🏥 Global Health System Capacity Strain & Archetype Explorer")
 st.write("Predict elective surgery wait times (Supervised) and classify health system archetypes (Unsupervised).")
