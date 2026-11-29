@@ -29,27 +29,33 @@ st.markdown("""
     }
 
     .stSelectbox div[data-baseweb="select"] > div:first-child * {
+        background-color: white !important;
         color: black !important;
     }
 
     .stSelectbox div[data-baseweb="select"] svg {
+        background-color: white !important;
         fill: black !important;
     }
 
     ul[data-testid="stVirtualDropdown"] {
         background-color: white !important;
+        fill: black !important;
     }
 
     ul[data-testid="stVirtualDropdown"] li {
+        background-color: #c8e6c9 !important;
         color: black !important;
     }
 
     ul[data-testid="stVirtualDropdown"] li[aria-selected="true"] {
         background-color: #e8f5e9 !important;
+        fill: black !important;
     }
 
     ul[data-testid="stVirtualDropdown"] li:hover {
         background-color: #c8e6c9 !important;
+        fill: black !important;
     }
 
     /* Number inputs → white bg, black text */
