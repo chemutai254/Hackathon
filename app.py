@@ -147,12 +147,17 @@ st.markdown("""
     }
     /* Theme text is white; force typed/selected values black on the white inputs */
     [data-testid="stNumberInput"] input,
-    [data-testid="stNumberInput"] button,
-    div[data-baseweb="select"] input,
-    div[data-baseweb="select"] div {
+    [data-testid="stNumberInput"] button {
         color: black !important;
         -webkit-text-fill-color: black !important;
         background-color: white !important;
+    }
+    div[data-baseweb="select"] * {
+        -webkit-text-fill-color: black !important;
+    }
+    /* The select's search input overlays the selected value; keep it see-through */
+    div[data-baseweb="select"] input {
+        background-color: transparent !important;
     }
     div[data-baseweb="popover"] li:hover,
     div[data-baseweb="popover"] li[aria-selected="true"] {
