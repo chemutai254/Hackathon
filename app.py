@@ -145,6 +145,15 @@ st.markdown("""
     div[data-baseweb="popover"] li {
         background-color: white !important;
     }
+    /* Theme text is white; force typed/selected values black on the white inputs */
+    [data-testid="stNumberInput"] input,
+    [data-testid="stNumberInput"] button,
+    div[data-baseweb="select"] input,
+    div[data-baseweb="select"] div {
+        color: black !important;
+        -webkit-text-fill-color: black !important;
+        background-color: white !important;
+    }
     div[data-baseweb="popover"] li:hover,
     div[data-baseweb="popover"] li[aria-selected="true"] {
         background-color: #e8f5e9 !important;
