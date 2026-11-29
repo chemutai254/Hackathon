@@ -20,6 +20,39 @@ st.markdown("""
     .stApp {
         background-color: #1b5e20;
     }
+    
+    /* Selectbox / dropdown text */
+    div[data-baseweb="select"] div[role="combobox"],
+    div[data-baseweb="select"] div[role="combobox"] > div {
+        color: white !important;
+        background-color: #2e7d32 !important;
+    }
+
+    /* Selectbox arrow */
+    div[data-baseweb="select"] svg {
+        fill: white !important;
+    }
+
+    /* Labels above inputs */
+    label, .stTextInput label, .stNumberInput label,
+    .stSlider label, .stSelectbox label {
+        color: white !important;
+    }
+
+    /* Subheaders and text */
+    h1, h2, h3, h4, p, .stText {
+        color: white !important;
+    }
+
+    /* Metric value */
+    [data-testid="stMetricValue"] {
+        color: white !important;
+    }
+
+    /* Slider label */
+    .stSlider [data-testid="stSliderContainer"] label {
+        color: white !important;
+    }
 </style>
 """, unsafe_allow_html=True)   
 
