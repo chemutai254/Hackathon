@@ -21,35 +21,79 @@ st.markdown("""
         background-color: #1b5e20;
     }
     
-     /* Dropdown text → white */
-    div[data-baseweb="select"] div[role="combobox"],
-    div[data-baseweb="select"] div[role="combobox"] > div,
-    div[data-baseweb="select"] div[role="combobox"] span,
-    div[data-baseweb="select"] div[role="combobox"] * {
+    /* Dropdown → white bg, black text */
+    .stSelectbox div[data-baseweb="select"] > div:first-child {
+        background-color: white !important;
+        color: black !important;
+        border-color: #ccc !important;
+    }
+
+    .stSelectbox div[data-baseweb="select"] > div:first-child * {
+        color: black !important;
+    }
+
+    .stSelectbox div[data-baseweb="select"] svg {
+        fill: black !important;
+    }
+
+    ul[data-testid="stVirtualDropdown"] {
+        background-color: white !important;
+    }
+
+    ul[data-testid="stVirtualDropdown"] li {
+        color: black !important;
+    }
+
+    ul[data-testid="stVirtualDropdown"] li[aria-selected="true"] {
+        background-color: #e8f5e9 !important;
+    }
+
+    ul[data-testid="stVirtualDropdown"] li:hover {
+        background-color: #c8e6c9 !important;
+    }
+
+    /* Number inputs → white bg, black text */
+    [data-testid="stNumberInput"] input {
+        background-color: white !important;
+        color: black !important;
+        border-color: #ccc !important;
+    }
+
+    [data-testid="stNumberInput"] input::placeholder {
+        color: #666 !important;
+    }
+
+    /* Slider track/label */
+    [data-testid="stSlider"] label {
         color: white !important;
-        background-color: transparent !important;
     }
 
-    /* Dropdown container background */
-    div[data-baseweb="select"] {
-        background-color: #2e7d32 !important;
-        border-color: #2e7d32 !important;
+    /* Buttons → white bg, black text */
+    stButton > button,
+    [data-testid="stButton"] button {
+        background-color: white !important;
+        color: black !important;
+        border: 1px solid #ccc !important;
     }
 
-    /* Dropdown arrow */
-    div[data-baseweb="select"] svg {
-        fill: white !important;
+    stButton > button:hover,
+    [data-testid="stButton"] button:hover {
+        background-color: #e8f5e9 !important;
+        color: black !important;
+        border-color: #999 !important;
     }
 
-    /* All labels → white */
-    label,
-    [data-testid="stWidgetLabel"],
-    [data-testid="stWidgetLabel"] * {
+    /* Labels → white (readable on green bg) */
+    [data-testid="stWidgetLabel"] p {
         color: white !important;
     }
 
     /* Subheaders and body text */
-    h1, h2, h3, h4, p, .stText, [data-testid="stMarkdownContainer"] {
+    h1, h2, h3, h4 {
+        color: white !important;
+    }
+
+    p, .stText {
         color: white !important;
     }
 
@@ -58,18 +102,34 @@ st.markdown("""
         color: white !important;
     }
 
-    /* Dropdown open menu */
-    div[role="listbox"] {
-        background-color: #2e7d32 !important;
+    /* Info/success/warning/error boxes keep their own bg */
+    [data-testid="stStatusWidget"] {
+        background-color: white !important;
+        color: black !important;
+    } 
+    
+         /* Buttons — eliminate all black */
+    [data-testid="stButton"] button,
+    [data-testid="stButton"] button *,
+    [data-testid="stButton"] button span {
+        background-color: white !important;
+        color: black !important;
+        border: none !important;
+        box-shadow: none !important;
     }
 
-    div[role="listbox"] div[role="option"] {
-        color: white !important;
+    [data-testid="stButton"] button:hover,
+    [data-testid="stButton"] button:hover * {
+        background-color: #e8f5e9 !important;
+        color: black !important;
+        border: none !important;
+        box-shadow: none !important;
     }
 
-    div[role="listbox"] div[role="option"]:hover {
-        background-color: #388e3c !important;
-    }
+    /* Remove the outer wrapper background */
+    [data-testid="stButton"] {
+        background-color: transparent !important;
+    }   
 </style>
 """, unsafe_allow_html=True)   
 
