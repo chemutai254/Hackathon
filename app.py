@@ -6,6 +6,7 @@ import numpy as np
 
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.cluster import KMeans
+from sklearn.preprocessing import OrdinalEncoder
 
 
 try:
@@ -14,8 +15,8 @@ try:
 except Exception:
     pass   
 
-st.set_page_config(page_title="Health System Capacity & Strain Predictor", layout="wide")
-st.title("🏥 Health System Capacity Strain & Archetype Explorer")
+st.set_page_config(page_title="Global Health System Capacity & Strain Predictor", layout="wide")
+st.title("🏥 Global Health System Capacity Strain & Archetype Explorer")
 st.write("Predict elective surgery wait times (Supervised) and classify health system archetypes (Unsupervised).")
 
 # Load saved models
@@ -55,32 +56,51 @@ with tab1:
     # Build single-row DataFrame matching training schema
     input_data = pd.DataFrame([{
         'beds_per_1000': beds,
-        'doctors_per_1000': doctors,
-        'nurses_per_1000': nurses,
-        'vacancy_rate_pct': vacancy,
-        'burnout_index': burnout,
-        'international_recruit_pct': intl_recruit,
-        'health_spend_per_capita_usd': spend,
         'cardiovascular_prevalence_pct': 9.0,
         'diabetes_prevalence_pct': 7.3,
         'cancer_incidence_per_100k': 545.0,
         'respiratory_illness_pct': 9.4,
+        'health_spend_per_capita_usd': spend,
+        'area_type': area_type,
         'population_thousands': 5000,
         'hospitals_count': 112,
+        'who_region': who_region,
+        'income_group': income_group,
+        'is_oecd_member': 1 if income_group == "High income" else 0,
+        'is_eu_member': 1 if who_region == "European Region" else 0,
+        'healthcare_model': healthcare_model,
         'population_millions': 55.0,
         'year': 2024,
         'quarter': 4,
-        'area_type': area_type,
-        'who_region': who_region,
-        'income_group': income_group,
-        'healthcare_model': healthcare_model,
         'pandemic_phase': pandemic_phase,
-        'is_oecd_member': 1 if income_group == "High income" else 0,
-        'is_eu_member': 1 if who_region == "European Region" else 0,
-        'is_acute_pandemic': 1 if pandemic_phase == "Acute Pandemic" else 0
+        'is_acute_pandemic': 1 if pandemic_phase == "Acute Pandemic" else 0,
+        'doctors_per_1000': doctors,
+        'nurses_per_1000': nurses,
+        'vacancy_rate_pct': vacancy,
+        'burnout_index': burnout,
+        'international_recruit_pct': intl_recruit
     }])
+      
+    # Define the categorical columns and their categories 
+    categorical_cols = ['area_type', 'who_region', 'income_group', 'healthcare_model', 'pandemic_phase']
+
+    categories = {
+        'area_type': ['Metropolitan', 'Urban', 'Mixed', 'Rural'],
+        'who_region': ['European Region', 'African Region', 'Western Pacific Region',
+                    'Region of the Americas', 'South-East Asia Region', 'Eastern Mediterranean Region'],
+        'income_group': ['High income', 'Upper middle income', 'Lower middle income', 'Low income'],
+        'healthcare_model': ['Beveridge', 'Bismarck', 'National Health Insurance',
+                            'Out-of-Pocket Led', 'Private Insurance Led'],
+        'pandemic_phase': ['Pre-Pandemic', 'Acute Pandemic', 'Recovery', 'Post-Pandemic']
+    }
+
+    # Encode the inputs
+    input_data[categorical_cols] = input_data[categorical_cols].apply(
+        lambda col: col.map({v: i for i, v in enumerate(categories[col.name])})
+    )   
 
     if st.button("Predict Wait Time"):
+        # input_data = input_data[rf_model.feature_names_in_]
         pred_weeks = rf_model.predict(input_data)[0]
         st.metric(label="Predicted Elective Surgery Wait Time", value=f"{pred_weeks:.1f} Weeks")
         if pred_weeks > 15:
@@ -92,7 +112,7 @@ with tab1:
 
 # --- tab2: Unsupervised - KMeans Clustering ---
 with tab2:
-    st.subheader("Identify Health System Operational Archetype")
+    st.subheader("Identify Global Health System Operational Archetype")
     c1, c2 = st.columns(2)
     with c1:
         c_beds = st.number_input("Beds per 1,000", 0.2, 15.0, 3.5, key="c_beds")
@@ -118,7 +138,7 @@ with tab2:
         'doctors_per_1000': c_doc, 'nurses_per_1000': c_nurse,
         'vacancy_rate_pct': c_vac, 'burnout_index': c_burn
     }])
-
+        
     cluster_labels = {
         0: "Cluster 0: Resource-Constrained & High-Backlog System (Low spend/staffing, high vacancy & wait times)",
         1: "Cluster 1: High-Spend, High-Throughput System (Strong staffing, shorter stays, high ICU utilization)",
@@ -126,5 +146,6 @@ with tab2:
     }
 
     if st.button("Assign Operational Cluster"):
+        cluster_input = cluster_input[kmeans_model.feature_names_in_]
         cluster_id = kmeans_model.predict(cluster_input)[0]
         st.info(f"**Assigned Archetype:** {cluster_labels[cluster_id]}")
