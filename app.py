@@ -21,26 +21,35 @@ st.markdown("""
         background-color: #1b5e20;
     }
     
-    /* Selectbox / dropdown text */
+     /* Dropdown text → white */
     div[data-baseweb="select"] div[role="combobox"],
-    div[data-baseweb="select"] div[role="combobox"] > div {
+    div[data-baseweb="select"] div[role="combobox"] > div,
+    div[data-baseweb="select"] div[role="combobox"] span,
+    div[data-baseweb="select"] div[role="combobox"] * {
         color: white !important;
-        background-color: #2e7d32 !important;
+        background-color: transparent !important;
     }
 
-    /* Selectbox arrow */
+    /* Dropdown container background */
+    div[data-baseweb="select"] {
+        background-color: #2e7d32 !important;
+        border-color: #2e7d32 !important;
+    }
+
+    /* Dropdown arrow */
     div[data-baseweb="select"] svg {
         fill: white !important;
     }
 
-    /* Labels above inputs */
-    label, .stTextInput label, .stNumberInput label,
-    .stSlider label, .stSelectbox label {
+    /* All labels → white */
+    label,
+    [data-testid="stWidgetLabel"],
+    [data-testid="stWidgetLabel"] * {
         color: white !important;
     }
 
-    /* Subheaders and text */
-    h1, h2, h3, h4, p, .stText {
+    /* Subheaders and body text */
+    h1, h2, h3, h4, p, .stText, [data-testid="stMarkdownContainer"] {
         color: white !important;
     }
 
@@ -49,9 +58,17 @@ st.markdown("""
         color: white !important;
     }
 
-    /* Slider label */
-    .stSlider [data-testid="stSliderContainer"] label {
+    /* Dropdown open menu */
+    div[role="listbox"] {
+        background-color: #2e7d32 !important;
+    }
+
+    div[role="listbox"] div[role="option"] {
         color: white !important;
+    }
+
+    div[role="listbox"] div[role="option"]:hover {
+        background-color: #388e3c !important;
     }
 </style>
 """, unsafe_allow_html=True)   
